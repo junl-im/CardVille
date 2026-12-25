@@ -41,12 +41,12 @@ function make(local=release.version){
  assert.equal(t.calls.length,0,'hidden update button cannot refresh');
  t.setVersion('2.2.9-beta');await t.api.check();
  assert.equal(t.elements['lany-update-banner'].hidden,true,'older server must not show an update');
- t.setVersion('2.4.0-beta+build.22');await t.api.check();
+ t.setVersion('2.3.55-beta+build.22');await t.api.check();
  assert.equal(t.elements['lany-update-banner'].hidden,true,'build metadata does not imply update');
- t.setVersion('2.4.1-beta');await t.api.check();
+ t.setVersion('2.3.56-beta');await t.api.check();
  assert.equal(t.elements['lany-update-banner'].hidden,false,'newer patch must show update');
- assert(t.elements['lany-update-msg'].textContent.includes('2.4.1'));
- t.setVersion('2.4.0-beta');await t.api.check();
+ assert(t.elements['lany-update-msg'].textContent.includes('2.3.56'));
+ t.setVersion('2.3.55-beta');await t.api.check();
  assert.equal(t.elements['lany-update-banner'].hidden,true,'banner must disappear on same version');
  t.setVersion('garbage');await t.api.check();
  assert.equal(t.elements['lany-update-banner'].hidden,true,'invalid metadata must stay quiet');
@@ -69,7 +69,7 @@ function make(local=release.version){
  const race=make();race.defer(true);
  const olderRequest=race.api.check(),latestRequest=race.api.check();
  assert.equal(race.requests.length,2);
- race.resolve(1,'2.4.0-beta');await latestRequest;
+ race.resolve(1,'2.3.55-beta');await latestRequest;
  race.resolve(0,'9.9.9-beta');await olderRequest;
  assert.equal(race.elements['lany-update-banner'].hidden,true,'late stale request cannot show update');
  console.log(JSON.stringify({pass:true,release:release.version,sameVersionHidden:true,olderHidden:true,newerShown:true,prereleaseAware:true,offlineHidden:true,raceSafe:true,progressPreserved:true}));
