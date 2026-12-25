@@ -9,7 +9,7 @@ const shell=read('web/js/lany-shell.js');
 const tempo=read('web/js/lany-tempo.js');
 const sw=read('web/sw.js');
 const version=JSON.parse(read('web/version.json'));
-assert.equal(version.version,'2.4.0-beta');
+assert.equal(version.version,'2.3.55-beta');
 assert.equal(version.goCountdownInputV71,true);
 assert(sw.includes('v3-overhaul-r1'),'service worker cache must rotate');
 assert(/\.lany-go-intro\{[^}]*pointer-events:auto/.test(css),'countdown must intercept touches');

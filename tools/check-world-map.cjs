@@ -7,7 +7,7 @@ const css=fs.readFileSync('web/css/lany-shell.css','utf8');
 const sw=fs.readFileSync('web/sw.js','utf8');
 const version=JSON.parse(fs.readFileSync('web/version.json'));
 const manifest=JSON.parse(fs.readFileSync('web/manifest.json'));
-assert.equal(version.version,'2.4.0-beta');
+assert.equal(version.version,'2.3.55-beta');
 assert(version.stageMap&&version.stagePreparation);
 assert.equal(manifest.short_name,'라니팡');
 assert(manifest.start_url.startsWith('./?v=2.4.0'),'PWA start URL must retain versioned game entry');

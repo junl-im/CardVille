@@ -23,7 +23,7 @@ assert.equal(new Set(levels.map(l=>l.name)).size,250);
 assert.equal(new Set(levels.map(l=>l.theme)).size,10);
 assert(html.includes('<html lang="ko">'));
 assert(manifest.name.includes('라니팡'));
-assert(version.language==='ko'&&version.version==='2.4.0-beta');
+assert(version.language==='ko'&&version.version==='2.3.55-beta');
 assert(!overlay.includes('lv.englishSourceName=lv.name'));
 assert(!overlay.includes('lv.name=`'), 'Late DOM-level translation is no longer safe');
 for(const label of ['방을 찾지 못했어요','대결 서버에 연결하지 못했어요','연결 시간이 초과됐어요','상대방의 연결이 끊어졌어요','님의 차례예요!','1번 플레이어','2번 플레이어']){

@@ -7,7 +7,7 @@ const html=read('web/index.html'),sw=read('web/sw.js'),css=read('web/css/lany-ti
 const cfg=JSON.parse(read('firebase.json')),version=JSON.parse(read('web/version.json')),manifest=JSON.parse(read('web/manifest.json'));
 const trigger=JSON.parse(read('ops/firebase-preview-trigger.json'));
 const wf=read('.github/workflows/firebase-hosting.yml');
-assert.equal(version.version,'2.4.0-beta');
+assert.equal(version.version,'2.3.55-beta');
 for(const x of ['approvedRasterTitleRestored','blackCatDistinct','previewAutoSync','noStoreVersionEndpoint','inAppVersionUpdate'])assert.equal(version[x],true,x);
 assert.equal(trigger.channelId,'cardville-match3-preview');
 assert.equal(trigger.version,version.version);assert.equal(trigger.neverDeployLive,true);

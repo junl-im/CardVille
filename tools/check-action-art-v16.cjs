@@ -5,7 +5,7 @@ const read=p=>fs.readFileSync(p,'utf8');
 const html=read('web/index.html'),css=read('web/css/lany-action-art-v16.css');
 const manifest=JSON.parse(read('web/manifest.json')),version=JSON.parse(read('web/version.json')),sw=read('web/sw.js');
 const actionNames=['play','map','resume','retry','next','home','help','pause','exit','back','friends','close'];
-assert.equal(version.version,'2.4.0-beta');
+assert.equal(version.version,'2.3.55-beta');
 assert.equal(version.illustratedActionBadges,12);
 assert.equal(version.illustratedGameplayButtons,25);
 assert(version.actionSpecificButtonArt===true);

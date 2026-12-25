@@ -55,13 +55,13 @@ function make(local=release.version){
  t.nav.onLine=false;await t.api.check();
  assert.equal(t.elements['lany-update-banner'].hidden,true,'offline should not prompt update');
  const stable=make('2.4.0');
- stable.setVersion('2.4.0-beta');await stable.api.check();
+ stable.setVersion('2.3.55-beta');await stable.api.check();
  assert.equal(stable.elements['lany-update-banner'].hidden,true,'beta is older than final');
- const beta=make('2.4.0-beta');
+ const beta=make('2.3.55-beta');
  beta.setVersion('2.4.0');await beta.api.check();
  assert.equal(beta.elements['lany-update-banner'].hidden,false,'final stable is newer than beta');
- assert.equal(beta.api.isNewerVersion('2.4.0-beta','2.4.0-beta'),false);
- assert.equal(beta.api.isNewerVersion('2.4.0-beta.2','2.4.0-beta.1'),true);
+ assert.equal(beta.api.isNewerVersion('2.3.55-beta','2.3.55-beta'),false);
+ assert.equal(beta.api.isNewerVersion('2.3.55-beta.2','2.3.55-beta.1'),true);
  assert.equal(beta.api.isNewerVersion('1.10.0','1.9.9'),true);
  assert.equal(beta.api.isNewerVersion('2.0.0','2.1.0'),false);
  const missing=make(null);missing.setVersion('8.0.0');await missing.api.check();

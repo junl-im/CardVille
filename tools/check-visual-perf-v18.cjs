@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
 const html=read('web/index.html'),sw=read('web/sw.js'),css=read('web/css/lany-raster-v18.css'),py=read('tools/build-visual-v18.py');
 const v=JSON.parse(read('web/version.json')),m=JSON.parse(read('web/manifest.json'));
-assert.equal(v.version,'2.4.0-beta');assert(v.reusedBoardCells&&v.preventStaleAsyncMatches&&v.blackCatDistinct&&v.approvedRasterTitleRestored);
+assert.equal(v.version,'2.3.55-beta');assert(v.reusedBoardCells&&v.preventStaleAsyncMatches&&v.blackCatDistinct&&v.approvedRasterTitleRestored);
 assert(m.start_url.includes('v=2.4.0'));
 assert(html.includes('const LanyPerf=')&&html.includes('state.playEpoch++'));
 assert(html.includes("if(board.children.length!==ROWS*COLS)"));

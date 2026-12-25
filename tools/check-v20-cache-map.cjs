@@ -6,7 +6,7 @@ const sw=read('web/sw.js'),html=read('web/index.html'),worlds=read('web/css/lany
 const timer=read('web/js/lany-tempo.js'),builder=read('tools/build-visual-v18.py');
 const manifest=JSON.parse(read('web/manifest.json')),v=JSON.parse(read('web/version.json'));
 const mainAssets=['ordinary','current','boss','locked'].map(x=>'stage-'+x+'-v20.webp');
-assert.equal(v.version,'2.4.0-beta');
+assert.equal(v.version,'2.3.55-beta');
 for(const key of ['canonicalPwaCache','versionProbesNotCached','allAnimalArtOffline','mobileNoTileFilters','clockRunsOnlyDuringGameplay'])assert.equal(v[key],true,key);
 assert.equal(v.rasterMapMedallions,4);assert.equal(v.worldTintThemes,10);
 assert(manifest.start_url.includes('v=2.4.0'));

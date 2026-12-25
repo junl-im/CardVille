@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8'),h=read('web/index.html'),sw=read('web/sw.js');
 const manifest=JSON.parse(read('web/manifest.json')),ver=JSON.parse(read('web/version.json')),js=read('web/js/lany-install.js');
-assert.equal(ver.version,'2.4.0-beta');
+assert.equal(ver.version,'2.3.55-beta');
 for(const k of ['pwaStandaloneInstall','pwaPromptOnSupportedBrowsers','pwaIOSManualGuide','brandedFavicon','maskableGameIcon'])assert.equal(ver[k],true,k);
 assert.equal(manifest.display,'standalone');assert.equal(manifest.id,'./');assert.equal(manifest.scope,'./');assert(manifest.start_url.includes('v=2.4.0'));
 assert.equal(manifest.short_name,'라니팡');

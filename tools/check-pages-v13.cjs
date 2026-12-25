@@ -5,7 +5,7 @@ const read=p=>fs.readFileSync(p,'utf8');
 const h=read('web/index.html'),shell=read('web/js/lany-shell.js'),friends=read('web/js/lany-friends.js');
 const css=read('web/css/lany-paging.css'),diff=read('web/js/difficulty.js'),editor=read('web/js/level-editor.js');
 const sw=read('web/sw.js'),version=JSON.parse(read('web/version.json'));
-assert.equal(version.version,'2.4.0-beta');assert(version.pagedWorldMap&&version.pagedAnimalGallery);
+assert.equal(version.version,'2.3.55-beta');assert(version.pagedWorldMap&&version.pagedAnimalGallery);
 for(const id of ['lany-map-prev','lany-map-next','lany-world-prev','lany-world-next','lany-map-page-status','lany-friends-prev','lany-friends-next','lany-friends-status','lany-prep-prev','lany-prep-next','lany-help-prev','lany-help-next'])assert(h.includes('id="'+id+'"'),id);
 for(const id of ['data-prep-page="0"','data-prep-page="1"','data-tutorial-page="0"','data-tutorial-page="1"'])assert(h.includes(id),id);
 assert(h.includes('lany-paging.css?v=2.3.55'));

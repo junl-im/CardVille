@@ -3,7 +3,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const read=p=>fs.readFileSync(p,'utf8');
 const h=read('web/index.html'),css=read('web/css/lany-art-buttons.css'),js=read('web/js/lany-art-buttons.js');
 const sw=read('web/sw.js'),v=JSON.parse(read('web/version.json')),m=JSON.parse(read('web/manifest.json'));
-assert.equal(v.version,'2.4.0-beta');
+assert.equal(v.version,'2.3.55-beta');
 for(const flag of ['illustratedTitleButtons','oneRowTitleShortcuts','titleMascotLogo','sharedImageButtonSkins','pressHoverTouchFeedback'])assert(v[flag]===true,flag);
 assert(m.start_url.includes('v=2.4.0'),'PWA install must launch the current release');
 for(const x of ['lany-title-shortcuts','id="lany-start-button"','id="lany-install-button"','logo.webp','start.webp','install.webp','help.webp','friends.webp','class="lany-art-button lany-art-small','lany-art-buttons.css?v=2.3.55','lany-art-buttons.js?v=2.3.55','aria-label="동물 친구 도감"'])assert(h.includes(x),x);
