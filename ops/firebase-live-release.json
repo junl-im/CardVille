@@ -1,13 +1,13 @@
 {
-  "release": "2.3.55-beta",
+  "release": "2.4.0-beta",
   "projectId": "cardville",
   "site": "cardville",
   "channelId": "live",
-  "requestedFor": "v2.3.55 패치: 별 디자인 이미지와 스타일의 오프라인 누락 수정.",
+  "requestedFor": "v2.4.0 전면 개편: 새 디자인 시스템·전용 배경·진동 피드백·로딩 경량화.",
   "onlyHosting": true,
   "noFirestoreOrAuthChanges": true,
   "canonicalGameUrl": "https://cardville.web.app/",
-  "approvedAtKST": "2026-10-20",
+  "approvedAtKST": "2026-12-25",
   "versionCheckFix": true,
   "puzzleArtV25": true,
   "userArtV26": true,
@@ -88,5 +88,6 @@
   "calmCascadesV99": true,
   "modeBalanceV100": true,
   "offlineUpdateHandoffV101": true,
-  "offlineStarsV102": true
+  "offlineStarsV102": true,
+  "v3Overhaul": true
 }

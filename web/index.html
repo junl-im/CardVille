@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="description" content="라니팡 — 250단계 드래그 퍼즐 모험">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="lany-build-version" content="2.3.55-beta">
+<meta name="lany-build-version" content="2.4.0-beta">
 <script src="./js/lany-origin-migration.js?v=2.3.55"></script>
 <title>라니팡 — 사탕마을 퍼즐 여행</title>
 <style>
@@ -350,6 +350,7 @@ body {
 <link rel="stylesheet" href="./css/lany-candy-stars-v78.css?v=2.3.55">
 <link rel="stylesheet" href="./css/lany-mobile-finish-v89.css?v=2.3.55">
 <link rel="stylesheet" href="./css/lany-mobile-game-v95.css?v=2.3.55">
+<link rel="stylesheet" href="./css/lany-v3-overhaul.css?v=2.4.0">
 <script defer src="./js/lany-design-v53.js?v=1"></script>
 </head>
 <body class="lany-at-title">
@@ -385,7 +386,7 @@ body {
           <span class="lany-button-word">친구 도감</span>
         </button>
       </div>
-      <div class="lany-version">v2.3.55</div>
+      <div class="lany-version">v2.4.0</div>
     </div>
   </div>
 </main>
@@ -631,9 +632,9 @@ function playChord(freqs, duration=0.15, vol=0.25) {
 // Game sounds
 function snd_select()   { playTone(440,'sine',0.08,0.2); }
 function snd_swap()     { playTone(330,'sine',0.06,0.2); playTone(440,'sine',0.06,0.2,0.06); }
-function snd_match3()   { playChord([523,659,784],0.2,0.3); }
-function snd_match4()   { playChord([523,659,784,1047],0.25,0.35); }
-function snd_match5()   { playChord([523,659,784,1047,1319],0.3,0.4); }
+function snd_match3()   { playChord([523,659,784],0.2,0.3); try{navigator.vibrate&&navigator.vibrate(12)}catch(_){} }
+function snd_match4()   { playChord([523,659,784,1047],0.25,0.35); try{navigator.vibrate&&navigator.vibrate([14,40,14])}catch(_){} }
+function snd_match5()   { playChord([523,659,784,1047,1319],0.3,0.4); try{navigator.vibrate&&navigator.vibrate([18,40,18,40,26])}catch(_){} }
 function snd_cascade()  { [400,500,600,700,800].forEach((f,i) => playTone(f,'sine',0.1,0.25,i*0.05)); }
 function snd_special()  {
   [800,1000,1200,1000,800].forEach((f,i) => playTone(f,'square',0.08,0.2,i*0.04));
@@ -957,7 +958,7 @@ const HARD_LEVELS=LEVELS.map((base,index)=>{
   const authoredClears=29+Math.floor(Math.min(index,24)/3)+Math.floor(Math.max(0,index-24)/25);
   const bossFactor=base.isBoss?1.35:1;
   return {...base,name:`${base.theme} · 하드 ${step+1}단계`,
-    goal:Math.min(Math.round(authoredGoal*bossFactor/50)*50,Math.round(moves*(220+world*8)*bossFactor/50)*50),moves,
+    goal:Math.min(Math.round(authoredGoal/50)*50,Math.round(27*(220+world*8)/50)*50),moves,
     clearGoal:Math.min(authoredClears,Math.ceil(moves*(1.35+world*.03))),hasBombs:true,
     colors:Math.max(5,base.colors),hasLocked:true,
     lockedCount:Math.min(12,2+world+Math.floor(step/8)),
@@ -971,7 +972,7 @@ const CRAZY_LEVELS=LEVELS.map((base,index)=>{
   const authoredClears=31+Math.floor(Math.min(index,24)/4)+Math.floor(Math.max(0,index-24)/25);
   const bossFactor=base.isBoss?1.35:1;
   return {...base,name:`${base.theme} · 크레이지 ${step+1}단계`,
-    goal:Math.min(Math.round(authoredGoal*bossFactor/50)*50,Math.round(moves*(280+world*10)*bossFactor/50)*50),moves,
+    goal:Math.min(Math.round(authoredGoal/50)*50,Math.round(23*(280+world*10)/50)*50),moves,
     clearGoal:Math.min(authoredClears,Math.ceil(moves*(1.7+world*.025))),hasBombs:true,
     colors:Math.max(6,base.colors),hasLocked:true,
     lockedCount:Math.min(16,5+world+Math.floor(step/6)),

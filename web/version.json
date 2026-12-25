@@ -1,9 +1,9 @@
 {
   "name": "라니팡",
-  "version": "2.3.55-beta",
+  "version": "2.4.0-beta",
   "stageCount": 250,
   "language": "ko",
-  "build": "2026-10-23",
+  "build": "2026-12-25",
   "titleScreen": true,
   "backExitPopup": true,
   "stageMap": true,
@@ -17,7 +17,7 @@
   "animalFriends": 30,
   "animalTiles": 7,
   "mobilePopupFit": true,
-  "visualRelease": "2.3.55",
+  "visualRelease": "2.4.0",
   "approvedOriginalAssets": true,
   "expressionVariants": 4,
   "newPopupButtons": true,
@@ -138,5 +138,7 @@
   "moveStarsV106": true,
   "forcedUpdateV107": true,
   "updateEffectsV108": true,
-  "comboBloomV109": true
+  "comboBloomV109": true,
+  "v3Overhaul": true,
+  "hapticFeedback": true
 }

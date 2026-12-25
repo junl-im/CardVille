@@ -120,9 +120,9 @@
   });
   const cancelActivePointer = e => { if (gesture && e.pointerId === gesture.pointerId) cleanup(); };
   board.addEventListener('pointercancel', cancelActivePointer);
-  board.addEventListener('lostpointercapture', cancelActivePointer);
+  board.addEventListener('lostpointercapture', cleanup);
   window.addEventListener('pointerup', e=>{if(gesture&&e.pointerId===gesture.pointerId)cleanup()});
-  window.addEventListener('pointercancel', cancelActivePointer);
+  window.addEventListener('pointercancel', cleanup);
   window.addEventListener('blur',cleanup);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cleanup()});
   window.addEventListener('resize', cleanup);
