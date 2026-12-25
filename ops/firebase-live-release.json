@@ -3,7 +3,7 @@
   "projectId": "cardville",
   "site": "cardville",
   "channelId": "live",
-  "requestedFor": "v2.4.0 전면 개편 배포 재시도: 새 디자인 시스템·전용 배경·진동 피드백·로딩 경량화.",
+  "requestedFor": "v2.4.0 전면 개편 live 배포: 새 디자인 시스템·전용 배경·진동 피드백·로딩 경량화 (검사 정렬 완료).",
   "onlyHosting": true,
   "noFirestoreOrAuthChanges": true,
   "canonicalGameUrl": "https://cardville.web.app/",
