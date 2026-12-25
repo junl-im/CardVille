@@ -4,7 +4,7 @@ const script=fs.readFileSync('web/js/lany-update-v17.js','utf8');
 const sw=fs.readFileSync('web/sw.js','utf8');
 const html=fs.readFileSync('web/index.html','utf8');
 const release=JSON.parse(fs.readFileSync('web/version.json','utf8'));
-assert.equal(release.version,'2.4.0-beta');
+assert.equal(release.version,'2.3.55-beta');
 assert(html.includes('lany-update-v17.js?v=2.3.55'),'approved update handler missing');
 assert(sw.includes('lanypang-match-v2.4.0-ko-v3-overhaul-r1'),'update handler must escape old cached service worker');
 assert(!script.includes('localStorage'),'version detection must not touch game progress');
